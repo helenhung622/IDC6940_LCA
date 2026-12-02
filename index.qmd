@@ -16,76 +16,25 @@ format:
 
 ## Introduction
 
-Human papillomavirus (HPV) vaccination is an effective strategy for
-preventing new HPV infections and HPV-associated cancers. In the United
-States, catch-up vaccination is recommended for all persons through age
-26 years, whereas vaccination for adults aged 27--45 years is based on
-shared clinical decision-making; HPV vaccines are not licensed for use
-after age 45 years [@CDC2024; @meites2019human]. These boundaries make
-age particularly relevant when adult vaccination patterns are examined.
-Nevertheless, HPV-vaccination coverage among U.S. adults remains
-incomplete and varies across demographic and health-care-access groups
-[@lewis2022disparities; @lu2021surveillance]. HPV vaccination may
-therefore reflect not only receipt of a specific cancer-prevention
-intervention but also broader differences in access to and engagement
-with preventive care.
+Human papillomavirus (HPV) vaccination effectively prevents new HPV infections and HPV-associated cancers. In the United States, catch-up vaccination is recommended for all persons through age 26. Vaccination for adults aged 27–45 is based on shared clinical decision-making between the individual and a health care provider. HPV vaccines are not licensed for use after age 45 [@CDC2024; @meites2019human]. Age is therefore an important consideration when examining adult vaccination patterns. HPV vaccination coverage among U.S. adults remains incomplete and varies by demographic characteristics and access to health care [@lewis2022disparities; @lu2021surveillance]. In addition to indicating receipt of a specific cancer prevention measure, HPV vaccination may reflect differences in access to and use of preventive health services.
 
-Metabolic syndrome (MetS) is a cluster of five cardiometabolic
-abnormalities: central adiposity, elevated triglycerides, reduced
-high-density lipoprotein cholesterol, elevated blood pressure, and
-impaired glucose regulation [@alberti2009harmonizing]. MetS is common
-among U.S. adults, increases markedly with age, and is associated with
-elevated cardiovascular and all-cause mortality risk
-[@hirode2020trends; @mottillo2010metabolic]. Although MetS is
-conventionally defined by the presence of any three of its five
-components, a binary diagnosis treats individuals with different
-constellations of abnormalities as equivalent
-[@alberti2009harmonizing]. Retaining the individual components may
-therefore provide a more informative account of heterogeneity in
-cardiometabolic risk.
+Metabolic syndrome (MetS) comprises five cardiometabolic abnormalities: central adiposity, elevated triglycerides, low high-density lipoprotein (HDL) cholesterol, elevated blood pressure, and impaired glucose regulation [@alberti2009harmonizing]. MetS is common among U.S. adults, increases markedly with age, and is associated with greater cardiovascular and all-cause mortality risk [@hirode2020trends; @mottillo2010metabolic]. It is conventionally defined by the presence of any three of its five components. A binary classification, however, places individuals with different combinations of abnormalities in the same group [@alberti2009harmonizing]. Retaining the five components separately can help reveal differences in cardiometabolic risk profiles.
 
-Depressive symptoms add a clinically important mental-health dimension
-to this heterogeneity. Meta-analytic evidence supports an association
-between depression and MetS, including evidence that the relationship
-may be bidirectional and that individual MetS components differ in
-their associations with depressive symptoms [@kim2023association;
-@pan2012bidirectional]. However, research on HPV vaccination,
-depressive symptoms, and metabolic health has largely developed along
-separate lines. Evidence directly addressing depressive symptoms in
-relation to adult HPV-vaccination patterns is limited. The closest
-related NHANES research evaluated MetS in relation to HPV infection
-rather than vaccination and represented MetS primarily as an overall
-diagnosis [@molokwu2017association]. Consequently, little is known about
-whether HPV vaccination, depressive symptoms, and component-specific
-metabolic abnormalities form distinct patterns within the adult
-population.
+Depressive symptoms add a clinically meaningful mental health dimension to these differences. Meta-analyses suggest that depression and MetS may have a bidirectional association and that individual metabolic components differ in their associations with depressive symptoms [@kim2023association; @pan2012bidirectional]. However, HPV vaccination, depressive symptoms, and metabolic health have generally been studied separately. Evidence directly examining depressive symptoms in relation to adult HPV vaccination patterns is limited. The most closely related NHANES study examined the association between MetS and HPV infection, rather than vaccination, and primarily used an overall MetS diagnosis [@molokwu2017association]. It therefore remains unclear whether adult HPV vaccination, depressive symptoms, and individual metabolic abnormalities form distinct patterns of co-occurrence.
 
-Latent class analysis (LCA) provides a person-centered approach to this
-question by identifying unobserved subgroups whose members share
-similar response patterns across multiple indicators. Prior
-cancer-prevention research has used LCA to show that health behaviors
-and risk conditions cluster within population subgroups in ways that
-may be obscured when each factor is examined separately
-[@kang2014latent]. Applying LCA to HPV vaccination, depressive symptoms,
-and the five MetS components may therefore identify multidomain
-prevention profiles that are not captured by a binary MetS diagnosis or
-by a series of variable-centered associations.
+Latent class analysis (LCA) is a model-based, person-centered clustering method that uses response patterns across multiple observed indicators to identify groups that cannot be directly observed. Its central premise is that the overall distribution of the data can be represented as a mixture of probability distributions from a finite number of latent classes. Individuals within a class share similar indicator response patterns, while different classes have distinct combinations of characteristics [@vermunt2002latent]. The model estimates class proportions, the conditional probabilities of specific indicator responses within each class, and each individual's posterior probability of belonging to each class. These estimates describe class profiles while also quantifying uncertainty in individual class membership [@sinha2021guide; @mori2020using].
 
-Accordingly, this study used NHANES 2011–2018 data from U.S. adults aged
-20–59 years to identify latent classes defined by HPV vaccine initiation,
-elevated depressive symptoms, and the five MetS components, and to describe
-their conditional response probabilities and assigned-class proportions.
-Age, sex, education, and marital status were summarized descriptively across
-the assigned classes. The analysis examines patterns of co-occurrence;
-it does not establish causal pathways or developmental trajectories.
+This study used NHANES 2011–2018 data from U.S. adults aged 20–59 to explore health profiles defined jointly by HPV vaccination, depressive symptoms, and the five MetS components using LCA. It also described differences in age, sex, education, and marital status across the assigned classes. Health profiles were characterized by conditional response probabilities and assigned-class proportions, together with summaries of the assigned groups' demographic characteristics. The analysis focuses on patterns of co-occurrence. Because the data are cross-sectional, it cannot establish causal relationships or changes over time.
 
 ## Methods
 
 ### Latent Class Analysis and Model Assumptions
 
-LCA identifies unobserved groups from response patterns across multiple indicators. This study used seven binary indicators for exploratory LCA: HPV vaccine initiation, elevated depressive symptoms, elevated waist circumference, elevated blood pressure, elevated fasting glucose, low HDL cholesterol, and elevated triglycerides. The model estimates the proportion of each class and the probability of a “yes” response to each indicator within each class. It assumes local independence, meaning that indicator responses are independent given a participant's latent class [@linzer2011polca; @sinha2021guide].
+LCA identifies unobserved groups from response patterns across multiple indicators. This exploratory analysis used seven binary indicators: HPV vaccine initiation, elevated depressive symptoms, elevated waist circumference, elevated blood pressure, elevated fasting glucose, low HDL cholesterol, and elevated triglycerides. The model estimates each class's proportion and the probability of a “yes” response to each indicator within each class. It assumes local independence, meaning that indicator responses are independent conditional on a participant's latent class [@linzer2011polca; @sinha2021guide].
 
-Let $\mathbf{Y}$ represent a person's complete set of indicator responses and $\mathbf{y}$ the observed response pattern. The **LCA mixture probability equation** is
+**Indicator Selection and Variable Roles.** The seven class-defining indicators cover three health domains. HPV vaccination indicates whether a participant has received this specific preventive intervention, depressive symptoms represent mental health, and the five metabolic indicators represent different aspects of cardiometabolic health. The metabolic components were retained separately to identify different combinations of abnormalities rather than simply distinguish the presence or absence of MetS. Age, sex, education, and marital status were not used to form the classes; they were used after class assignment to describe each group's demographic composition. Indicator selection is guided by the research question and shapes the profiles that the model identifies [@sinha2021guide].
+
+Let $\mathbf{Y}$ represent an individual's complete set of indicator responses and $\mathbf{y}$ the observed response pattern. The **LCA mixture probability equation** is
 
 $$
 P(\mathbf{Y}=\mathbf{y})
@@ -93,66 +42,63 @@ P(\mathbf{Y}=\mathbf{y})
 \prod_{j=1}^{J}P(Y_j=y_j\mid C=k)
 $$
 
-| Symbol | Meaning in this study |
+| Symbol | Meaning in This Study |
 | --- | --- |
-| $\mathbf{Y}$, $\mathbf{y}$ | A person's complete set of indicator responses and the observed response pattern. |
+| $\mathbf{Y}$, $\mathbf{y}$ | An individual's complete set of indicator responses and the observed response pattern. |
 | $Y_j$, $y_j$ | Indicator $j$ and its observed “yes” or “no” response. |
-| $C$, $k$ | $C$ represents the latent class, and $k$ identifies a particular class. |
+| $C$, $k$ | $C$ denotes the latent class, and $k$ identifies a particular class. |
 | $K$ | The total number of latent classes. This study compared one- through five-class models and selected three classes, so $K=3$ in the final model. |
-| $J$ | The total number of indicators. This study used seven, so $J=7$. |
+| $J$ | The number of indicators. This study used seven indicators, so $J=7$. |
 | $\pi_k=P(C=k)$ | The model-estimated proportion of class $k$. Class proportions range from $0$ to $1$ and satisfy $\sum_{k=1}^{K}\pi_k=1$. |
 | $P(Y_j=y_j\mid C=k)$ | The probability of the observed response to indicator $j$ within class $k$. For example, the probability of a “yes” response to low HDL cholesterol within Class 2. |
-| $\prod$ | Multiplies the probabilities of the seven responses within the same class. |
-| $\sum$ | Adds the results across classes after multiplying each class's result by its class proportion. |
+| $\prod$ | Multiplies the probabilities of the seven observed responses within a class. |
+| $\sum$ | Adds the results across classes after weighting each class's result by its estimated proportion. |
 
-In this study, each participant has a health profile made up of HPV vaccination, depressive symptoms, and five metabolic indicators. For example, a participant may be unvaccinated against HPV and have elevated blood pressure and fasting glucose. The model combines these responses with the other four indicators to calculate the probability of the complete response pattern within each latent class, then weights those probabilities by the model-estimated class proportions and adds them together. In the selected three-class model, the equation combines information from three health profiles to describe how likely different combinations of indicators are to occur in the data [@linzer2011polca].
-
-**Local independence assumption.** Given a latent class, this study assumes that responses to HPV vaccination, depressive symptoms, and the five metabolic indicators are independent. For the participant described above, the model multiplies the conditional probabilities of “no HPV vaccination,” “elevated blood pressure,” “elevated fasting glucose,” and the four other observed responses within each class. This assumption concerns relationships within the same latent class. Indicators such as blood pressure and glucose may still be related in the overall sample. BVRs are then used to check how well the estimated classes reproduce the pairwise relationships among these indicators.
+Each participant has a health profile consisting of HPV vaccination, depressive symptoms, and five metabolic indicators. For example, a participant may be unvaccinated against HPV and have elevated blood pressure and fasting glucose. The model combines these responses with the other four indicators to calculate the probability of the complete response pattern within each latent class. It then weights these probabilities by the model-estimated class proportions and sums them across classes. In the selected three-class model, the equation combines information from three health profiles to describe how likely different indicator combinations are to occur in the data [@linzer2011polca].
 
 ### Model Estimation and Selection
 
-One- through five-class models were estimated by maximum likelihood using the R package `poLCA`. Each model was first fitted with 10 alternative starts and then estimated with 10 repetitions, including the best starting probabilities from the first stage. Class selection considered the Bayesian information criterion (BIC), Akaike information criterion (AIC), normalized entropy, class sizes, average posterior classification probabilities, and substantive interpretability. BIC and interpretability were the main criteria [@nylund2007classes; @weller2020bestpractice; @zhou2023latent].
+One- through five-class models were estimated by maximum likelihood using the R package `poLCA`. Maximum likelihood estimation seeks the model parameters that best account for the observed indicator response patterns. Estimation centers on the expectation-maximization (EM) algorithm, which iteratively updates each participant's posterior class-membership probabilities, class proportions, and conditional response probabilities until the convergence criterion is met. Different starting values reduce the risk of stopping at a local rather than a global maximum [@linzer2011polca].
+
+Each model was initially fitted with 10 sets of starting values, followed by another 10 repetitions that included the starting probabilities saved from the preceding stage. Class selection was based primarily on the Bayesian information criterion (BIC) and substantive interpretability, with the Akaike information criterion (AIC) and class sizes providing additional information [@nylund2007classes; @weller2020bestpractice; @zhou2023latent].
+
+AIC and BIC balance model fit against complexity; lower values are preferred. Normalized entropy describes the clarity of class membership, with values closer to 1 generally indicating clearer classification.
+
+**Use of Survey Weights.** Weighted percentages for overall participant characteristics incorporated NHANES survey weights, strata, and primary sampling units. LCA estimation, model comparisons, class assignment, and descriptive statistics within the assigned classes were unweighted. Assigned-class proportions therefore describe the analytic sample and should not be interpreted directly as the prevalence of these health profiles among all U.S. adults.
 
 ### Class Assignment and Diagnostics
 
-Each participant was assigned to the class with the highest posterior probability. Classes were described and named using the conditional response probabilities of the seven indicators. Pairwise Pearson bivariate residuals (BVRs) compared observed indicator-pair frequencies with model-predicted frequencies to assess local independence [@oberski2016dependence].
+Participants were assigned to the class with their highest posterior probability, although these assignments remain uncertain. Classes were described and named using the conditional response probabilities of the seven indicators. Average posterior membership probabilities were used to assess classification quality, and pairwise bivariate residuals (BVRs) were used to assess local independence [@oberski2016dependence].
 
 ## Analysis and Results
 
 ### Study Design and Data Source
 
-This cross-sectional study used publicly available data from four consecutive cycles of the National Health and Nutrition Examination Survey (NHANES): 2011–2012, 2013–2014, 2015–2016, and 2017–2018. NHANES is conducted by the National Center for Health Statistics (NCHS) and uses a complex, multistage probability design to produce estimates for the civilian, noninstitutionalized U.S. population [@chen2020nhanes; @nchs2018guidelines]. The survey combines household interviews with standardized examinations and laboratory assessments conducted in mobile examination centers.
+This cross-sectional study used publicly available data from four consecutive cycles of the National Health and Nutrition Examination Survey (NHANES): 2011–2012, 2013–2014, 2015–2016, and 2017–2018. Conducted by the National Center for Health Statistics (NCHS), NHANES uses a complex, multistage probability sampling design to estimate characteristics of the civilian, noninstitutionalized U.S. population [@chen2020nhanes; @nchs2018guidelines]. It combines household interviews with standardized physical examinations and laboratory testing at mobile examination centers.
 
-The cleaned data set included 5,731 adults aged 20–59 years with complete data on the study variables. Because fasting glucose and triglycerides were included as latent-class indicators, the primary analytic sample was restricted to participants with a positive adjusted fasting-subsample weight (`wtsaf2yrad > 0`), as recommended for analyses that use fasting-subsample measures. This restriction excluded 224 participants and yielded a primary sample of 5,507.
+The cleaned dataset included 5,731 adults aged 20–59 with complete data on the study variables. Because fasting glucose and triglycerides were class-defining indicators, the primary analysis was restricted to participants with a positive adjusted fasting-subsample weight (`wtsaf2yrad > 0`), following guidance for analyses involving fasting-subsample measures. This restriction excluded 224 participants, leaving a primary analytic sample of 5,507.
 
 ### Measures
 
-**HPV Vaccination.** HPV-vaccination status was derived from the NHANES immunization questionnaire. In the analytic sample of adults aged 20–59 years, this measure recorded whether participants had ever received at least one HPV vaccine dose. The cleaned analytic variable was dichotomized as yes versus no. This measure reflects vaccine initiation, including receipt of a single dose [@nchs2020immunization; @lewis2022disparities].
+**HPV Vaccination.** Vaccination status was obtained from the NHANES immunization questionnaire. Among adults aged 20–59 in the analytic sample, the variable recorded whether participants had ever received at least one HPV vaccine dose and was coded as yes or no in the cleaned dataset. It therefore measures vaccine initiation, including receipt of a single dose [@nchs2020immunization; @lewis2022disparities].
 
-**Depressive Symptoms.** Depressive symptoms were assessed with the nine-item Patient Health Questionnaire (PHQ-9), which asks about the frequency of depressive symptoms during the preceding two weeks. Items are scored from 0 to 3 and summed to produce a total score ranging from 0 to 27. Consistent with the established validation study and the coding in the analytic data set, high depressive symptoms were defined as a PHQ-9 score of 10 or higher [@kroenke2001phq9; @nchs2020depression].
+**Depressive Symptoms.** Depressive symptoms were assessed with the nine-item Patient Health Questionnaire (PHQ-9), which measures symptom frequency over the preceding two weeks. Each item is scored from 0 to 3, yielding a total score of 0–27. Consistent with the established validation study and the coding in the analytic dataset, elevated depressive symptoms were defined as a PHQ-9 score of 10 or higher [@kroenke2001phq9; @nchs2020depression].
 
-**Metabolic Syndrome Components.** Five binary metabolic syndrome (MetS) indicators were included: elevated waist circumference, elevated triglycerides, low high-density lipoprotein cholesterol, elevated blood pressure, and elevated fasting glucose. These indicators correspond to the harmonized MetS framework, under which MetS is defined by the presence of any three or more of the five components [@alberti2009harmonizing].
+**Metabolic Syndrome Components.** Five binary indicators were included: elevated waist circumference, elevated triglycerides, low HDL cholesterol, elevated blood pressure, and elevated fasting glucose. These correspond to the harmonized MetS framework, in which the presence of at least three of the five components defines MetS [@alberti2009harmonizing].
 
-The reference criteria for the five components are elevated waist circumference (at least 102 cm in men or 88 cm in women when using the U.S. cutoffs); triglycerides of at least 150 mg/dL or relevant treatment; HDL cholesterol below 40 mg/dL in men or 50 mg/dL in women or relevant treatment; systolic blood pressure of at least 130 mm Hg, diastolic blood pressure of at least 85 mm Hg, or antihypertensive treatment; and fasting glucose of at least 100 mg/dL or glucose-lowering treatment [@alberti2009harmonizing]. The analysis used preconstructed indicators from the cleaned file. The upstream implementation of these thresholds and medication rules still requires verification.
+The reference criteria are as follows: waist circumference of at least 102 cm in men or 88 cm in women using U.S. cutoffs; triglycerides of at least 150 mg/dL or relevant treatment; HDL cholesterol below 40 mg/dL in men or 50 mg/dL in women or relevant treatment; systolic blood pressure of at least 130 mm Hg, diastolic blood pressure of at least 85 mm Hg, or antihypertensive treatment; and fasting glucose of at least 100 mg/dL or glucose-lowering treatment [@alberti2009harmonizing]. This analysis used preconstructed indicators from the cleaned dataset. The upstream implementation of these thresholds and medication rules remains to be verified.
 
-**Sociodemographic Characteristics.** Age was grouped into 20–26, 27–45, and 46–59 years. These categories correspond to HPV-vaccination policy boundaries: catch-up vaccination is recommended through age 26, shared clinical decision-making applies to some adults aged 27–45 years, and HPV vaccines are not licensed for adults older than 45 years [@meites2019human]. Because the data were collected during 2011–2018 and the shared clinical decision-making recommendation was adopted in 2019, these categories reflect current policy boundaries. Eligibility during data collection depended on the policies in place at that time [@meites2019human].
+**Sociodemographic Characteristics.** Age was grouped into 20–26, 27–45, and 46–59 years. These groups correspond to HPV vaccination policy boundaries: catch-up vaccination through age 26, shared clinical decision-making for some adults aged 27–45, and no licensed use after age 45 [@meites2019human]. Because the data were collected during 2011–2018 and the shared clinical decision-making recommendation was adopted in 2019, these groups reflect current policy boundaries. Vaccination eligibility during data collection depended on the policies in effect at that time [@meites2019human].
 
-Sex/gender was coded as female or male based on the NHANES demographic variable. Educational attainment was collapsed into high school or less versus some college or more. Marital status was categorized as married or living with a partner versus never married or previously married. The underlying variables were obtained from the NHANES demographic files [@nchs2020demographics].
+Sex was coded as female or male using the NHANES demographic variable. Education was grouped as high school or less versus some college or more. Marital status was grouped as married or living with a partner versus never married or previously married and not currently married. These variables were obtained from the NHANES demographic files [@nchs2020demographics].
 
 ### Exploratory Data Analysis
 
 Overall weighted percentages used the adjusted fasting-subsample weights for the combined 2011–2018 cycles, together with the NHANES masked variance strata and primary sampling units [@chen2020nhanes; @lumley2004survey; @nchs2018guidelines].
 
-The analytic sample was 53.2% female before weighting and 51.8% female after
-weighting. Survey-weighted percentages were 17.5% for ages 20–26, 45.7%
-for ages 27–45, and 36.8% for ages 46–59. Some college education or more
-was reported by 64.2%, and 63.0% were married or partnered.
+Women accounted for 53.2% of the unweighted sample and 51.8% after weighting. Weighted percentages for ages 20–26, 27–45, and 46–59 were 17.5%, 45.7%, and 36.8%, respectively. Some college education or more was reported by 64.2%, and 63.0% were married or partnered.
 
-HPV vaccine initiation was reported by 9.9% in weighted estimates, and
-7.2% had elevated depressive symptoms. Elevated waist circumference
-(53.3%) and fasting glucose (46.4%) were the most common metabolic
-indicators, followed by low HDL (28.4%), elevated triglycerides (22.5%),
-and elevated blood pressure (21.8%). See @tbl-participants for the weighted and unweighted summaries.
+In weighted estimates, 9.9% had initiated HPV vaccination and 7.2% had elevated depressive symptoms. Elevated waist circumference (53.3%) and fasting glucose (46.4%) were the most common metabolic abnormalities, followed by low HDL cholesterol (28.4%), elevated triglycerides (22.5%), and elevated blood pressure (21.8%). @tbl-participants presents the weighted and unweighted summaries.
 
 | Characteristic | Unweighted n | Unweighted % | Survey-weighted % |
 | --- | --- | --- | --- |
@@ -163,12 +109,12 @@ and elevated blood pressure (21.8%). See @tbl-participants for the weighted and 
 | **Sex** |  |  |  |
 | Female | 2,927 | 53.2 | 51.8 |
 | Male | 2,580 | 46.8 | 48.2 |
-| **Education level** |  |  |  |
+| **Education** |  |  |  |
 | High school or less | 2,213 | 40.2 | 35.8 |
 | Some college or more | 3,294 | 59.8 | 64.2 |
 | **Marital status** |  |  |  |
-| Married/Partnered | 3,319 | 60.3 | 63.0 |
-| Never/Previously Married | 2,188 | 39.7 | 37.0 |
+| Married or partnered | 3,319 | 60.3 | 63.0 |
+| Never married or previously married | 2,188 | 39.7 | 37.0 |
 | **Elevated depressive symptoms** |  |  |  |
 | Yes | 428 | 7.8 | 7.2 |
 | No | 5,079 | 92.2 | 92.8 |
@@ -191,171 +137,100 @@ and elevated blood pressure (21.8%). See @tbl-participants for the weighted and 
 | Yes | 1,233 | 22.4 | 22.5 |
 | No | 4,274 | 77.6 | 77.5 |
 
-: Participant characteristics (N = 5,507). {#tbl-participants}
+: Participant Characteristics (N = 5,507). {#tbl-participants}
 
 ### Model Selection
 
-The three-class model had the lowest BIC (38,772.32), with AIC 38,620.20
-and entropy 0.659. Although four- and five-class solutions had lower AIC,
-their BIC values were higher and their smallest assigned groups were
-approximately 5% of the sample. The three-class solution was retained
-on the basis of BIC, group sizes, and interpretability (see @tbl-fit and @fig-selection). Its entropy was
-the highest among the fitted multiclass solutions, but does not indicate
-perfect classification.
+As shown in @fig-selection, the three-class model had the lowest BIC (38,772.32). Although the four- and five-class models had lower AIC values, their BIC values were higher, and their smallest assigned classes each accounted for approximately 5% of the sample. The three-class model yielded assigned-class proportions of 36.8%, 25.7%, and 37.5%. It was selected based on BIC, class sizes, and the interpretability of the profiles.
 
-| Classes | AIC | BIC | Entropy | Smallest assigned class (%) |
-| --- | --- | --- | --- | --- |
-| 1 | 40,219.69 | 40,265.99 | — | 100.00 |
-| 2 | 38,898.94 | 38,998.15 | 0.482 | 38.99 |
-| 3 | 38,620.20 | 38,772.32 | 0.659 | 25.68 |
-| 4 | 38,584.37 | 38,789.39 | 0.642 | 4.90 |
-| 5 | 38,577.18 | 38,835.11 | 0.562 | 5.01 |
+![AIC, BIC, and Assigned-Class Proportions for the One- Through Five-Class Unweighted LCA Models.](Model_Selection_with_Pie.png){#fig-selection fig-alt="The upper panel shows AIC and BIC for the one- through five-class models; the lower panel shows assigned-class proportions for these models from left to right."}
 
-: Fit statistics for the one- through five-class models. {#tbl-fit}
+Note: From left to right, the pie charts correspond to the one- through five-class models. They show unweighted proportions after assignment to the class with the highest posterior probability, rather than model-estimated latent class proportions. The three-class model's assigned proportions were 36.8%, 25.7%, and 37.5%. The smallest assigned classes in the four- and five-class models accounted for 4.90% and 5.01%, respectively.
 
-![AIC and BIC for the one- through five-class unweighted LCA models.](Figure1_Model_Selection_AIC_BIC.png){#fig-selection fig-alt="AIC continues to decrease through five classes; BIC is lowest at three classes."}
+### Classification Quality and Assumption Checks {#model-diagnostics}
 
-### Model Diagnostics
-
-Mean posterior membership probabilities for the assigned classes were
-0.779, 0.908, and 0.825. Class 1 had the greatest remaining classification
-uncertainty: its members had an average probability of 0.199 for Class 3.
-Modal assignments should therefore be treated as uncertain summaries.
+The three-class model had a normalized entropy of 0.659, indicating remaining uncertainty in class assignment. @tbl-posterior presents average posterior probabilities within each assigned class. Diagonal entries are the average probabilities of membership in the assigned class; values closer to 1 indicate more certain membership, but they are not classification accuracy rates measured against known true classes. Average posterior membership probabilities for Classes 1, 2, and 3 were 0.779, 0.908, and 0.825, respectively, with Class 2 showing the clearest membership. Participants assigned to Class 1 still had an average probability of 0.199 of belonging to Class 3, indicating less clear separation between Classes 1 and 3.
 
 | Assigned class | Posterior: Class 1 | Posterior: Class 2 | Posterior: Class 3 |
 | --- | --- | --- | --- |
-| Assigned Class 1 | 0.779 | 0.022 | 0.199 |
-| Assigned Class 2 | 0.092 | 0.908 | &lt;0.001 |
-| Assigned Class 3 | 0.175 | &lt;0.001 | 0.825 |
+| Assigned Class 1 | **0.779** | 0.022 | 0.199 |
+| Assigned Class 2 | 0.092 | **0.908** | &lt;0.001 |
+| Assigned Class 3 | 0.175 | &lt;0.001 | **0.825** |
 
-: Average posterior probabilities by assigned class. {#tbl-posterior}
+: Average Posterior Probabilities by Assigned Class. {#tbl-posterior}
 
-Pairwise BVRs ranged from 0.008 to 4.064. HPV vaccine initiation and elevated
-waist circumference were the only pair above the screening value of 3.84
-(BVR = 4.064). Most pairwise associations were reproduced reasonably well,
-but this remaining association and the extreme HDL probabilities warrant
-caution. These diagnostics do not establish that local independence holds
-exactly.
-
-| Indicator | Depressive symptoms | HPV | Waist | BP | Glucose | HDL | Triglycerides |
-| --- | --- | --- | --- | --- | --- | --- | --- |
-| Elevated depressive symptoms | — | — | — | — | — | — | — |
-| HPV vaccine initiation | 0.515 | — | — | — | — | — | — |
-| Elevated waist circumference | 2.734 | 4.064 | — | — | — | — | — |
-| Elevated blood pressure | 2.325 | 1.721 | 1.477 | — | — | — | — |
-| Elevated fasting glucose | 0.53 | 2.991 | 1.325 | 0.344 | — | — | — |
-| Low HDL cholesterol | 0.073 | 0.787 | 1.764 | 0.008 | 0.082 | — | — |
-| Elevated triglycerides | 0.115 | 1.662 | 3.628 | 1.444 | 2.448 | 0.013 | — |
-
-: Pairwise Pearson bivariate residuals for the three-class model. {#tbl-bvr}
+To assess the local independence assumption, bivariate residuals (BVRs) were calculated for each pair of indicators. Only the pair consisting of HPV vaccine initiation and elevated waist circumference exceeded the screening reference value of 3.84 (BVR = 4.064), suggesting that a residual association may remain between these indicators after accounting for latent class membership.
 
 ### Latent Class Profiles
 
-Modal posterior assignment produced 2,029 participants in Class 1 (36.8%),
-1,414 in Class 2 (25.7%), and 2,064 in Class 3 (37.5%). These are unweighted
-assigned-class proportions. The profiles below are described using the
-model's conditional response probabilities, which differ from observed
-percentages in the assigned groups (see @fig-profiles).
+Assignment to the class with the highest posterior probability placed 2,029 participants in Class 1 (36.8%), 1,414 in Class 2 (25.7%), and 2,064 in Class 3 (37.5%). These are unweighted assigned-class proportions. The profiles below are described using model-estimated conditional response probabilities, which differ from the observed percentages within assigned classes (see @fig-profiles).
 
-![Conditional response probabilities for the three latent classes.](Figure2_Class_Profiles_Heatmap.png){#fig-profiles fig-alt="Three class profiles across seven indicators, showing low HDL concentrated in Class 2 and elevated blood pressure most probable in Class 3."}
+![Conditional Response Probabilities for the Three Latent Classes.](Figure2_Class_Profiles_Heatmap.png){#fig-profiles fig-alt="Profiles across seven indicators, with low HDL cholesterol most prominent in Class 2 and elevated blood pressure most probable in Class 3."}
 
 #### Class 1: Relatively Lower Metabolic Burden
 
-Class 1 had the lowest probabilities of elevated blood pressure (0.036),
-fasting glucose (0.182), triglycerides (0.048), and depressive symptoms
-(0.041). Its HPV vaccine initiation probability was comparatively higher
-(0.170), but vaccination remained uncommon. Elevated waist circumference
-still had a probability of 0.289, so the class should not be interpreted
-as free of metabolic abnormalities.
+Class 1 had the lowest probabilities of elevated blood pressure (0.036), elevated fasting glucose (0.182), elevated triglycerides (0.048), and elevated depressive symptoms (0.041). Its probability of HPV vaccine initiation was comparatively higher (0.170), although vaccination remained uncommon. The probability of elevated waist circumference was still 0.289, indicating that this class was not free of metabolic abnormalities.
 
 #### Class 2: Lipid Abnormalities and Multiple Metabolic Abnormalities
 
-Class 2 had the highest probabilities of low HDL (1.000), elevated waist
-circumference (0.780), fasting glucose (0.673), and triglycerides (0.511).
-The probability of elevated depressive symptoms was also highest (0.133),
-while HPV vaccine initiation was 0.068. The label describes a relative
-pattern; most members were not estimated to have elevated depressive
-symptoms.
+Class 2 had the highest probabilities of low HDL cholesterol (1.000), elevated waist circumference (0.780), elevated fasting glucose (0.673), and elevated triglycerides (0.511). Its probability of elevated depressive symptoms was also the highest of the three classes (0.133), while HPV vaccine initiation had a probability of 0.068. The class label describes relative differences. According to the model, most members of this class did not have elevated depressive symptoms.
 
 #### Class 3: Prominent Blood Pressure and Glucose Abnormalities with Low HPV Vaccination
 
-Class 3 had the highest probability of elevated blood pressure (0.388),
-with prominent elevated fasting glucose (0.633) and waist circumference
-(0.583). Low HDL had an estimated probability of 0.000, distinguishing
-this class from Class 2. HPV vaccine initiation was lowest (0.028), and
-elevated depressive symptoms had a probability of 0.079. The different
-lipid and blood-pressure patterns make a single low-to-high risk ranking
-of the classes incomplete.
+Class 3 had the highest probability of elevated blood pressure (0.388), along with prominent elevated fasting glucose (0.633) and waist circumference (0.583). Its estimated probability of low HDL cholesterol was 0.000, distinguishing it from Class 2. The probability of HPV vaccine initiation was the lowest (0.028), and that of elevated depressive symptoms was 0.079. The distinct lipid and blood pressure patterns mean that a simple low-to-high risk ranking does not fully describe the differences among the classes.
 
 ### Descriptive Characteristics of Assigned Classes
 
-Class 1 was younger and more highly educated: 29% were aged 20–26, 61%
-were female, and 69% reported some college education or more. Class 2
-was 58% female, with 46% reporting high school education or less. Class 3
-was older and more male-predominant: 50% were aged 46–59 and 58% were male.
-These are descriptive comparisons of assigned groups, not adjusted
-associations or tests of demographic predictors.
+Class 1 was relatively younger and more highly educated: 29% were aged 20–26, 61% were female, and 69% reported some college education or more. Class 2 was 58% female, and 46% reported high school education or less. Class 3 was relatively older and had a higher proportion of men: 50% were aged 46–59 and 58% were male. These are descriptive comparisons of assigned groups; no adjusted association analyses or tests of demographic predictors were performed.
 
 | Characteristic | Class 1: n = 2,029 (36.8%) | Class 2: n = 1,414 (25.7%) | Class 3: n = 2,064 (37.5%) |
 | --- | --- | --- | --- |
-| **Age group, %** |  |  |  |
+| **Age group (%)** |  |  |  |
 | 20–26 years | 29% | 11% | 7.3% |
 | 27–45 years | 50% | 50% | 42% |
 | 46–59 years | 21% | 39% | 50% |
-| **Sex, %** |  |  |  |
+| **Sex (%)** |  |  |  |
 | Female | 61% | 58% | 42% |
 | Male | 39% | 42% | 58% |
-| **Education level, %** |  |  |  |
+| **Education (%)** |  |  |  |
 | High school or less | 31% | 46% | 45% |
 | Some college or more | 69% | 54% | 55% |
-| **Marital status, %** |  |  |  |
-| Married/Partnered | 56% | 63% | 63% |
-| Never/Previously Married | 44% | 37% | 37% |
-| **Elevated depressive symptoms, %** |  |  |  |
+| **Marital status (%)** |  |  |  |
+| Married or partnered | 56% | 63% | 63% |
+| Never married or previously married | 44% | 37% | 37% |
+| **Elevated depressive symptoms (%)** |  |  |  |
 | Yes | 3.4% | 13% | 8.9% |
 | No | 97% | 87% | 91% |
-| **HPV vaccine initiation, %** |  |  |  |
+| **HPV vaccine initiation (%)** |  |  |  |
 | Yes | 19% | 5.7% | 1.7% |
 | No | 81% | 94% | 98% |
-| **Elevated waist circumference, %** |  |  |  |
+| **Elevated waist circumference (%)** |  |  |  |
 | Yes | 30% | 78% | 56% |
 | No | 70% | 22% | 44% |
-| **Elevated blood pressure, %** |  |  |  |
+| **Elevated blood pressure (%)** |  |  |  |
 | Yes | 0.4% | 31% | 42% |
 | No | 100% | 69% | 58% |
-| **Elevated fasting glucose, %** |  |  |  |
+| **Elevated fasting glucose (%)** |  |  |  |
 | Yes | 3.3% | 66% | 78% |
 | No | 97% | 34% | 22% |
-| **Low HDL cholesterol, %** |  |  |  |
+| **Low HDL cholesterol (%)** |  |  |  |
 | Yes | 10% | 100% | 0% |
 | No | 90% | 0% | 100% |
-| **Elevated triglycerides, %** |  |  |  |
+| **Elevated triglycerides (%)** |  |  |  |
 | Yes | 4.3% | 49% | 22% |
 | No | 96% | 51% | 78% |
 
-: Observed characteristics within assigned classes (unweighted percentages). {#tbl-class-characteristics}
+: Observed Characteristics Within Assigned Classes (Unweighted Percentages). {#tbl-class-characteristics}
 
 ## Conclusion
 
 ### Main Findings and Interpretation
 
-The analysis identified three interpretable profiles across HPV vaccine
-initiation, depressive symptoms, and five MetS components. One profile
-had relatively lower metabolic burden and comparatively higher vaccine
-initiation. A second combined low HDL with several metabolic abnormalities
-and a relatively higher probability of depressive symptoms. A third was
-distinguished by blood pressure and glucose abnormalities, little low HDL,
-and very low vaccine initiation.
+Using LCA, this study identified three health profiles based on HPV vaccination, depressive symptoms, and the five MetS components. Class 1 had lower probabilities of most metabolic abnormalities and a comparatively higher probability of HPV vaccine initiation. Class 2 was characterized by lipid abnormalities and multiple metabolic abnormalities, with the highest probability of elevated depressive symptoms. Class 3 had prominent blood pressure and glucose abnormalities and the lowest probability of HPV vaccine initiation. These findings suggest that adult health is characterized not only by differences in overall risk levels but also by different combinations of health characteristics.
 
-These results describe heterogeneity in how measured health characteristics
-co-occur. They illustrate why separate metabolic components can provide
-useful detail when describing health profiles. The analysis does not
-establish that this representation predicts outcomes better than a binary
-MetS diagnosis. The depression–MetS literature motivates studying both
-health domains together [@kim2023association; @pan2012bidirectional],
-while prior cancer-risk LCA provides a precedent for examining patterns
-across multiple indicators [@kang2014latent]. Neither line of evidence
-validates the exact classes estimated here.
+These profiles help reveal health needs that may occur together. For example, the Class 2 profile suggests that mental health deserves attention alongside metabolic abnormalities. Differences in vaccination across classes also provide directions for further investigation of age, vaccination eligibility, and preventive health service use. LCA brings multiple indicators together into health profiles that can be compared, providing a starting point for the future development of integrated health assessments and preventive services.
+
+However, this study describes patterns of co-occurrence and cannot establish causality. The classes differ in age composition, and lower HPV vaccination may reflect the policies and eligibility criteria in effect during data collection rather than inadequate preventive care. Class assignments also remain uncertain. The three profiles should therefore be viewed as exploratory findings and should not be used directly to determine individual clinical care.
 
 ## References
 
