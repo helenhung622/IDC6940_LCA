@@ -3393,4 +3393,46 @@ Zhou, W., M.-M. He, F. Wang, R.-H. Xu, F. Wang, and Q. Zhao. 2023. <span>“Late
 
 
 
+<style>
+.presentation-links {
+  margin-top: 1rem;
+  padding-top: 0.8rem;
+  border-top: 1px solid #dee2e6;
+  font-size: 0.875rem;
+}
+.presentation-links-title {
+  margin-bottom: 0.4rem;
+  font-weight: 600;
+}
+.presentation-links a {
+  display: block;
+  padding: 0.2rem 0;
+}
+</style>
+<script>
+(function () {
+  function addPresentationLink() {
+    const toc = document.getElementById("TOC");
+    if (!toc || document.getElementById("presentation-links")) return;
+    const links = document.createElement("div");
+    links.id = "presentation-links";
+    links.className = "presentation-links";
+    const title = document.createElement("div");
+    title.className = "presentation-links-title";
+    title.textContent = "Links";
+    const link = document.createElement("a");
+    link.href = "slides.html";
+    link.textContent = "Presentation Slides";
+    link.target = "_blank";
+    link.rel = "noopener noreferrer";
+    links.append(title, link);
+    toc.appendChild(links);
+  }
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", addPresentationLink);
+  } else {
+    addPresentationLink();
+  }
+})();
+</script>
 </body></html>
