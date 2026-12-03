@@ -1,117 +1,212 @@
 ---
-title: "Present a great story for data science projects"
-subtitle: "This is a Slide Template"
-author: "Students names (Advisor: Dr. Cohen)"
-date: '`r Sys.Date()`'
+title: "Latent Profiles of HPV Vaccination, Depressive Symptoms, and Metabolic Syndrome Components"
+author: "Helen Hung"
+institute: "Advisor: Dr. Cohen"
+lang: en
 format:
-  revealjs
-course: Capstone Projects in Data Science
-bibliography: references.bib # file contains bibtex for references
-#always_allow_html: true # this allows to get PDF with HTML features
-self-contained: true
-execute: 
-  warning: false
-  message: false
-editor: 
-  markdown: 
-    wrap: 72
+  revealjs:
+    theme: simple
+    css: slides.css
+    width: 1280
+    height: 720
+    margin: 0.06
+    center: true
+    slide-number: c/t
+    transition: none
+    background-transition: none
+    controls: true
+    progress: true
+    hash: true
+    history: false
+    navigation-mode: linear
+    incremental: false
+    auto-stretch: false
+    embed-resources: true
+    html-math-method: mathml
+    preview-links: false
+    show-notes: false
+    menu: false
+execute:
+  enabled: false
 ---
 
-::: callout-important
-**Remember:** Your goal is to make your audience understand and care
-about your findings. By crafting a compelling story, you can effectively
-communicate the value of your data science project.
+## Study Objectives
 
-Carefully read this template since it has instructions and tips to
-writing!
+- Explore health profiles defined jointly by HPV vaccination, depressive symptoms, and five metabolic syndrome components.
+- Describe the age, sex, education, and marital status composition of the assigned classes.
 
-More information about `revealjs`:
-<https://quarto.org/docs/reference/formats/presentations/revealjs.html>
+LCA identifies latent classes with similar patterns across these seven indicators. Describing these profiles may inform future research on integrated health assessments and preventive services.
+
+## Data Source and Analytic Sample
+
+- Data: NHANES 2011–2018
+- Population: Adults aged 20–59 years
+
+**Sample selection**
+
+Participants with complete study data: **5,731**  
+↓ Excluded participants who did not meet the fasting-subsample inclusion criterion: **224**  
+Final analytic sample: **5,507**
+
+## Class Indicators and Demographic Characteristics {.indicators}
+
+**Class indicators: all coded yes/no**
+
+- HPV vaccine initiation: At least one dose
+- Elevated depressive symptoms: PHQ-9 ≥ 10
+- Elevated waist circumference: Men ≥ 102 cm; women ≥ 88 cm
+- Elevated blood pressure: Systolic ≥ 130 or diastolic ≥ 85 mmHg
+- Elevated fasting glucose: ≥ 100 mg/dL
+- Low HDL cholesterol: Men < 40 mg/dL; women < 50 mg/dL
+- Elevated triglycerides: ≥ 150 mg/dL
+
+**Demographic characteristics: Described after class assignment; not used to form classes**
+
+- Age, sex, education, and marital status
+
+## Overall Distribution of Health Indicators
+
+| Indicator | Survey-weighted percentage |
+| --- | ---: |
+| Elevated waist circumference | 53.3% |
+| Elevated fasting glucose | 46.4% |
+| Low HDL cholesterol | 28.4% |
+| Elevated triglycerides | 22.5% |
+| Elevated blood pressure | 21.8% |
+| HPV vaccine initiation | 9.9% |
+| Elevated depressive symptoms | 7.2% |
+
+::: {.table-note}
+N = 5,507. Estimates incorporate survey weights, strata, and primary sampling units.
 :::
 
-## Introduction  {.smaller}
+## How LCA Identifies Health Profiles {.method}
 
--   Develop a storyline that captures attention and maintains interest.
+- **Input:** Each participant’s yes/no responses across seven indicators
+- **Purpose:** Identify latent classes with similar response patterns without assigning participants to groups in advance
+- **Model:** Represent the overall response distribution as a mixture of latent classes
+- **Outputs:** Class proportions, conditional response probabilities, and individual posterior membership probabilities
 
--   Your audience is your peers
+$$
+P(\mathbf{Y}=\mathbf{y})=
+\sum_{k=1}^{K}\pi_k\prod_{j=1}^{7}P(Y_j=y_j\mid C=k)
+$$
 
--   Clearly state the problem or question you're addressing.
+$K$: Number of classes; $\pi_k$: Model-estimated class proportion  
+Local independence: Indicator responses are independent conditional on latent class membership.
 
--   Introduce why it is relevant needs.
+## Model Estimation and Comparison
 
--   Provide an overview of your approach.
+- Estimate 1-5 class models by maximum likelihood using the R package `poLCA`
+- Use the Expectation–Maximization (EM) algorithm with multiple starting values to reduce the risk of local maxima
+- Use **BIC** as the primary selection criterion; also consider AIC and class sizes
+- Assess classification quality using normalized entropy and average posterior probabilities; assess local independence using bivariate residuals (BVRs)
 
-In kernel estimator, weight function is known as kernel function
-[@efr2008]. Cite this paper [@bro2014principal]. The GEE [@wang2014].
-The PCA [@daffertshofer2004pca]\*
+## Model Selection: Retaining Three Classes {.model-selection}
 
-## Methods
+:::: {.columns}
 
--   Detail the models or algorithms used.
+::: {.column width="57%"}
 
--   Justify your choices based on the problem and data.
+![](assets/model-selection.png){height=520px fig-alt="AIC and BIC for one through five classes, with pie charts of assigned-class proportions"}
 
+:::
 
+::: {.column width="43%"}
 
-## Data Exploration and Visualization
+- The three-class model had the lowest BIC: **38,772.32**
+- Four- and five-class models had lower AIC but higher BIC; their smallest assigned classes accounted for **4.90%** and **5.01%** of the sample
+- Retain three classes based on BIC, class sizes, and profile interpretability
 
--   Describe your data sources and collection process.
+:::
 
--   Present initial findings and insights through visualizations.
+::::
 
--   Highlight unexpected patterns or anomalies.
+## Conditional Response Probabilities for Three Health Profiles {.profiles}
 
-## Data Exploration and Visualization {.smaller}
+![](assets/class-profiles.png){height=480px fig-alt="Conditional response probabilities for the three latent classes"}
 
-A study was conducted to determine how...
+::: {.table-note}
+Each value is the model-estimated probability of a yes response within a latent class, ranging from 0 to 1.
+:::
 
-```{r, warning=FALSE, echo=F, message=FALSE}
-# loading packages 
-library(tidyverse)
-library(knitr)
-library(ggthemes)
-library(ggrepel)
-library(dslabs)
-```
+## Main Characteristics of Each Class {.class-summary}
 
-```{r, warning=FALSE, echo=F}
-# Load Data
-#kable(head(murders))
+| Assigned class and size    | Selected conditional response probabilities                                           | Profile                                                                                               |
+| -------------------------- | ------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------- |
+| Class 1: n = 2,029 (36.8%) | Elevated BP: 3.6%; elevated glucose: 18.2%; HPV vaccine initiation: 17%               | Relatively lower metabolic burden                                                                     |
+| Class 2: n = 1,414 (25.7%) | Low HDL: 100%; elevated waist circumference: 78%; elevated depressive symptoms: 13.3% | Lipid abnormalities and multiple metabolic abnormalities                                              |
+| Class 3: n = 2,064 (37.5%) | Elevated BP: 38.8%; elevated glucose: 63.3%; HPV vaccine initiation: 2.8%             | Prominent blood pressure and glucose abnormalities with the lowest HPV vaccine initiation probability |
 
-ggplot1 = murders %>% ggplot(mapping = aes(x=population/10^6, y=total)) 
+## Demographic Composition of Assigned Classes {.demographics}
 
-  ggplot1 + geom_point(aes(col=region), size = 4) +
-  geom_text_repel(aes(label=abb)) +
-  scale_x_log10() +
-  scale_y_log10() +
-  geom_smooth(formula = "y~x", method=lm,se = F)+
-  xlab("Populations in millions (log10 scale)") + 
-  ylab("Total number of murders (log10 scale)") +
-  ggtitle("US Gun Murders in 2010") +
-  scale_color_discrete(name = "Region")+
-      theme_bw()
-  
+| Characteristic | Class 1 | Class 2 | Class 3 |
+| --- | ---: | ---: | ---: |
+| Age 20–26 years | 29% | 11% | 7.3% |
+| Age 27–45 years | 50% | 50% | 42% |
+| Age 46–59 years | 21% | 39% | 50% |
+| Female | 61% | 58% | 42% |
+| Some college or more | 69% | 54% | 55% |
+| Married or partnered | 56% | 63% | 63% |
 
-```
+- Class 1 was relatively younger and more highly educated
+- Class 3 was relatively older and had a higher proportion of men
+- Married or partnered participants accounted for 56% of Class 1 and 63% of both Classes 2 and 3
 
-## Modeling and Results
+## Classification Quality {.classification}
 
--   Explain your data preprocessing and cleaning steps.
+- **Normalized entropy:** Summarizes overall classification certainty; values closer to 1 generally indicate clearer membership. This model: **0.659**
+- **Average posterior probabilities:** Summarize the probabilities of membership in each class among participants assigned to the same class
 
--   Present your key findings in a clear and concise manner.
+| Assigned class | Posterior: Class 1 | Posterior: Class 2 | Posterior: Class 3 |
+| --- | ---: | ---: | ---: |
+| Class 1 | **0.779** | 0.022 | 0.199 |
+| Class 2 | 0.092 | **0.908** | <0.001 |
+| Class 3 | 0.175 | <0.001 | **0.825** |
 
--   Use visuals to support your claims.
+**Class 2 had the clearest membership; uncertainty remained between Classes 1 and 3.**
 
--   **Tell a story about what the data reveals.**
+## Model Assumption: Local Independence
 
-```{r}
+- Local independence: Indicator responses are independent conditional on latent class membership
+- **Bivariate residuals (BVRs):** Compare observed and model-predicted results for pairs of indicators
 
-```
+| Indicator pair exceeding the screening reference value | BVR | Screening reference value |
+| --- | ---: | ---: |
+| HPV vaccine initiation × elevated waist circumference | **4.064** | 3.84 |
+
+**Only this pair exceeded the reference value, suggesting possible residual dependence.**
 
 ## Conclusion
 
--   Summarize your key findings.
+1. **Health profiles:** LCA identified three patterns: relatively lower metabolic burden; lipid and multiple metabolic abnormalities; and prominent blood pressure and glucose abnormalities.
+2. **Demographic composition:** The assigned classes differed in their age, sex, education, and marital status composition.
 
--   Discuss the implications of your results.
+LCA combines multiple health indicators into comparable profiles, helping identify health needs that may occur together and providing insights for future integrated health assessments and preventive services.
 
-## References
+## References {.references}
+
+:::: {.columns}
+
+::: {.column width="50%"}
+
+- Alberti, K. G. M. M., et al. (2009). Harmonizing the Metabolic Syndrome. *Circulation*, 120(16), 1640–1645.
+- Pan, A., et al. (2012). Bidirectional Association Between Depression and Metabolic Syndrome: A Systematic Review and Meta-Analysis of Epidemiological Studies. *Diabetes Care*, 35(5), 1171–1180.
+- Kim, H.-B., Wolf, B. J., & Kim, J.-H. (2023). Association of Metabolic Syndrome and Its Components with the Risk of Depressive Symptoms: A Systematic Review and Meta-Analysis of Cohort Studies. *Journal of Affective Disorders*, 323, 46–54.
+- Molokwu, J. C., et al. (2017). Association of Metabolic Syndrome and Human Papillomavirus Infection in Men and Women Residing in the United States. *Cancer Epidemiology, Biomarkers & Prevention*, 26(8), 1321–1327.
+- Kroenke, K., Spitzer, R. L., & Williams, J. B. W. (2001). The PHQ-9: Validity of a Brief Depression Severity Measure. *Journal of General Internal Medicine*, 16(9), 606–613. [DOI](https://doi.org/10.1046/j.1525-1497.2001.016009606.x)
+
+:::
+
+::: {.column width="50%"}
+
+- National Center for Health Statistics. (2018). *National Health and Nutrition Examination Survey: Analytic Guidelines, 2011–2016*. [Analytic Guidelines](https://wwwn.cdc.gov/Nchs/data/nhanes/analyticguidelines/11-16-analytic-guidelines.pdf)
+- Meites, E. (2019). Human Papillomavirus Vaccination for Adults: Updated Recommendations of the Advisory Committee on Immunization Practices. *MMWR Morbidity and Mortality Weekly Report*, 68.
+- Linzer, D. A., & Lewis, J. B. (2011). poLCA: An R Package for Polytomous Variable Latent Class Analysis. *Journal of Statistical Software*, 42(10), 1–29. [DOI](https://doi.org/10.18637/jss.v042.i10)
+- Sinha, P., Calfee, C. S., & Delucchi, K. L. (2021). Practitioner's Guide to Latent Class Analysis: Methodological Considerations and Common Pitfalls. *Critical Care Medicine*, 49(1), e63–e79. [DOI](https://doi.org/10.1097/CCM.0000000000004710)
+- Nylund, K. L., Asparouhov, T., & Muthén, B. O. (2007). Deciding on the Number of Classes in Latent Class Analysis and Growth Mixture Modeling: A Monte Carlo Simulation Study. *Structural Equation Modeling*, 14(4), 535–569. [DOI](https://doi.org/10.1080/10705510701575396)
+- Oberski, D. L. (2016). Beyond the Number of Classes: Separating Substantive from Non-Substantive Dependence in Latent Class Analysis. *Advances in Data Analysis and Classification*, 10(2), 171–182. [DOI](https://doi.org/10.1007/s11634-015-0211-0)
+
+:::
+
+::::
